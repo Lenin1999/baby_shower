@@ -45,19 +45,23 @@
             <div class="detail-item">
               <span class="detail-icon">📅</span>
               <span class="detail-label">Fecha</span>
-              <span class="detail-value">15 de Septiembre, 2026</span>
+              <span class="detail-value">22 de Agosto, 2026</span>
             </div>
             <div class="detail-item">
               <span class="detail-icon">🕐</span>
               <span class="detail-label">Hora</span>
-              <span class="detail-value">3:00 PM</span>
+              <span class="detail-value">1:00 PM</span>
             </div>
             <div class="detail-item">
               <span class="detail-icon">📍</span>
               <span class="detail-label">Lugar</span>
-              <span class="detail-value">Salón de Eventos Rosa</span>
+              <span class="detail-value">Casa de mis abuelitos maternos</span>
             </div>
           </div>
+
+          <a class="btn-ubicacion" href="https://www.google.com/maps/place/0%C2%B005'48.1%22S+78%C2%B030'47.6%22W/@-0.0966907,-78.5138727,19z/data=!3m1!4b1!4m4!3m3!8m2!3d-0.096692!4d-78.513229?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+            📍 Ubicación
+          </a>
 
           <p class="message">¡Te esperamos con mucha ilusión! 💕</p>
         </div>
@@ -231,31 +235,84 @@
     font-style: italic;
   }
 
+  .btn-ubicacion {
+    display: inline-block;
+    background: linear-gradient(135deg, #f06292, #c2185b);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 15px rgba(194, 24, 91, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-ubicacion:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.4);
+  }
+
+  /* Ocultar widget de Vercel */
+  :global([data-vercel-toolbar]),
+  :global(#vercel-live-feedback),
+  :global(.vercel-live-feedback),
+  :global([id^="__vercel"]) {
+    display: none !important;
+  }
+
   /* Responsive: en pantallas pequeñas el video va arriba */
   @media (max-width: 768px) {
     .layout {
       flex-direction: column;
       height: auto;
-      max-height: 95vh;
-      gap: 1.5rem;
+      max-height: 98vh;
+      gap: 1rem;
+      width: 95%;
     }
 
     .video-wrapper {
-      height: 35vh;
+      height: 45vh;
+      min-height: 250px;
       width: 100%;
+      border-radius: 18px;
     }
 
     .content {
-      padding: 1.5rem 1.5rem;
+      padding: 1.2rem 1.2rem;
     }
 
     .title {
-      font-size: 2.5rem;
+      font-size: 2.2rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+    }
+
+    .invitation-text {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .details {
+      gap: 0.5rem;
+      margin-bottom: 1rem;
     }
 
     .detail-item {
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.1rem;
+      padding: 0.4rem 1rem;
+    }
+
+    .message {
+      font-size: 0.95rem;
+    }
+
+    .divider {
+      margin-bottom: 0.6rem;
     }
   }
 
@@ -264,13 +321,13 @@
       height: 90vh;
     }
     .content {
-      padding: 1.2rem 1.5rem;
+      padding: 1rem 1.2rem;
     }
     .title {
-      font-size: 2.5rem;
+      font-size: 2rem;
     }
     .details {
-      gap: 0.4rem;
+      gap: 0.3rem;
     }
   }
 </style>
