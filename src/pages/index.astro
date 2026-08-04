@@ -1,0 +1,276 @@
+---
+// Baby Shower - Landing Page
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baby Shower - ¡Es una niña!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="container">
+      <!-- Decoraciones flotantes -->
+      <div class="decorations">
+        <span class="bubble bubble-1">🎀</span>
+        <span class="bubble bubble-2">🍼</span>
+        <span class="bubble bubble-3">🧸</span>
+        <span class="bubble bubble-4">👶</span>
+        <span class="bubble bubble-5">💖</span>
+        <span class="bubble bubble-6">🎀</span>
+        <span class="bubble bubble-7">⭐</span>
+        <span class="bubble bubble-8">🩷</span>
+      </div>
+
+      <!-- Layout principal: video + tarjeta -->
+      <div class="layout">
+        <!-- Video -->
+        <div class="video-wrapper">
+          <video class="side-video" autoplay muted loop playsinline>
+            <source src="/video-bg.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="content">
+          <p class="subtitle">¡Estamos esperando una</p>
+          <h1 class="title">Princesita</h1>
+          <div class="divider">✦ ✦ ✦</div>
+          <p class="invitation-text">Te invitamos a celebrar la llegada de nuestra bebé</p>
+          
+          <div class="details">
+            <div class="detail-item">
+              <span class="detail-icon">📅</span>
+              <span class="detail-label">Fecha</span>
+              <span class="detail-value">15 de Septiembre, 2026</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🕐</span>
+              <span class="detail-label">Hora</span>
+              <span class="detail-value">3:00 PM</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">📍</span>
+              <span class="detail-label">Lugar</span>
+              <span class="detail-value">Salón de Eventos Rosa</span>
+            </div>
+          </div>
+
+          <p class="message">¡Te esperamos con mucha ilusión! 💕</p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 70%, #f06292 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bubble {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.7;
+  }
+
+  .bubble-1 { top: 8%; left: 10%; animation-delay: 0s; }
+  .bubble-2 { top: 15%; right: 12%; animation-delay: 1s; }
+  .bubble-3 { bottom: 20%; left: 8%; animation-delay: 2s; }
+  .bubble-4 { bottom: 15%; right: 10%; animation-delay: 0.5s; }
+  .bubble-5 { top: 40%; left: 5%; animation-delay: 3s; }
+  .bubble-6 { top: 50%; right: 6%; animation-delay: 1.5s; }
+  .bubble-7 { top: 5%; left: 45%; animation-delay: 2.5s; }
+  .bubble-8 { bottom: 8%; left: 40%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .layout {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    width: 90%;
+    height: 80vh;
+  }
+
+  .video-wrapper {
+    flex: 1;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(233, 30, 99, 0.25);
+    border: 3px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .side-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content {
+    flex: 1;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 20px 60px rgba(233, 30, 99, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #ad1457;
+    font-weight: 300;
+    margin-bottom: 0.2rem;
+  }
+
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #c2185b;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(194, 24, 91, 0.2);
+  }
+
+  .divider {
+    color: #f06292;
+    font-size: 1rem;
+    letter-spacing: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .invitation-text {
+    font-size: 1rem;
+    color: #6d4c6e;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: rgba(248, 187, 208, 0.3);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+  }
+
+  .detail-icon {
+    font-size: 1.2rem;
+  }
+
+  .detail-label {
+    font-weight: 600;
+    color: #ad1457;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+  }
+
+  .detail-value {
+    color: #4a4a4a;
+    font-size: 0.95rem;
+  }
+
+  .message {
+    font-size: 1.1rem;
+    color: #c2185b;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* Responsive: en pantallas pequeñas el video va arriba */
+  @media (max-width: 768px) {
+    .layout {
+      flex-direction: column;
+      height: auto;
+      max-height: 95vh;
+      gap: 1.5rem;
+    }
+
+    .video-wrapper {
+      height: 35vh;
+      width: 100%;
+    }
+
+    .content {
+      padding: 1.5rem 1.5rem;
+    }
+
+    .title {
+      font-size: 2.5rem;
+    }
+
+    .detail-item {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+  }
+
+  @media (max-height: 600px) {
+    .layout {
+      height: 90vh;
+    }
+    .content {
+      padding: 1.2rem 1.5rem;
+    }
+    .title {
+      font-size: 2.5rem;
+    }
+    .details {
+      gap: 0.4rem;
+    }
+  }
+</style>
