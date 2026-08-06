@@ -29,9 +29,12 @@
       <div class="layout">
         <!-- Video -->
         <div class="video-wrapper">
-          <video class="side-video" autoplay muted loop playsinline>
+          <video id="bg-video" class="side-video" autoplay muted loop playsinline>
             <source src="/video-bg.mp4" type="video/mp4" />
           </video>
+          <button id="btn-sound" class="btn-sound" aria-label="Activar sonido">
+            🔇
+          </button>
         </div>
 
         <!-- Contenido principal -->
@@ -39,7 +42,7 @@
           <p class="subtitle">¡Estamos esperando una</p>
           <h1 class="title">Princesita</h1>
           <div class="divider">✦ ✦ ✦</div>
-          <p class="invitation-text">Te invitamos a celebrar la llegada de nuestra bebé</p>
+          <p class="invitation-text">Emily & Lenin te invitan a celebrar la llegada de su bebé</p>
           
           <div class="details">
             <div class="detail-item">
@@ -101,7 +104,7 @@
   }
 
   .decorations {
-    position: absolute;
+    position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 1;
@@ -139,7 +142,32 @@
     height: 80vh;
   }
 
+  .btn-sound {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .btn-sound:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 1);
+  }
+
   .video-wrapper {
+    position: relative;
     flex: 1;
     height: 100%;
     border-radius: 24px;
@@ -170,6 +198,13 @@
     color: #ad1457;
     font-weight: 300;
     margin-bottom: 0.2rem;
+  }
+
+  .invitation-text {
+    font-size: 1rem;
+    color: #6d4c6e;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
   }
 
   .title {
@@ -326,10 +361,6 @@
     .divider {
       margin-bottom: 0.6rem;
     }
-
-    .decorations {
-      display: none;
-    }
   }
 
   @media (max-height: 600px) {
@@ -347,3 +378,14 @@
     }
   }
 </style>
+
+<script>
+  const video = document.getElementById('bg-video') as HTMLVideoElement;
+  const btn = document.getElementById('btn-sound') as HTMLButtonElement;
+
+  btn.addEventListener('click', () => {
+    video.muted = !video.muted;
+    btn.textContent = video.muted ? '🔇' : '🔊';
+    btn.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
+  });
+</script>
